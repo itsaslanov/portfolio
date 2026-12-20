@@ -93,10 +93,7 @@ export default function Footer({
         className="mt-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-10"
       >
         <p className="type-meta-secondary">
-          © {currentYear} Aziz · Busan
-        </p>
-        <p className="type-eyebrow">
-          {isKo ? "2019년부터" : "Est. 2019"}
+          © {currentYear} Azizbek Aslanov · Busan
         </p>
       </div>
     </motion.footer>

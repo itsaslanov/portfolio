@@ -125,7 +125,9 @@ function CompanyBlock({ group, index, locale }) {
       <div className="flex flex-col gap-1">
         <p className="text-[15px] font-semibold text-ink">{group.company}</p>
         <p className="text-[13px] text-ink-5">
-          {group.start.getFullYear()} – {group.current ? (locale === "ko" ? "현재" : "now") : group.end.getFullYear()}
+          {!group.current && group.start.getFullYear() === group.end.getFullYear()
+            ? group.start.getFullYear()
+            : `${group.start.getFullYear()} – ${group.current ? (locale === "ko" ? "현재" : "now") : group.end.getFullYear()}`}
           {group.roles.length > 1 && (
             <>
               <span className="mx-1.5 text-ink-7">·</span>
