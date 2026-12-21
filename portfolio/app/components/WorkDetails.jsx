@@ -532,14 +532,13 @@ export default function WorkDetails({ work, techList = [], closeModal, returnFoc
                         {group.group && (
                           <p className="text-[11px] uppercase tracking-[0.12em] text-ink-5">{group.group}</p>
                         )}
-                        <p className="mt-1.5 flex flex-wrap items-center gap-y-1 leading-[1.8]">
-                          {group.items.map((item, i) => (
-                            <span key={item}>
-                              {i > 0 && <span className="mx-2 text-ink-7">·</span>}
+                        <ul className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 leading-[1.8]">
+                          {group.items.map((item) => (
+                            <li key={item}>
                               <TechTag>{item}</TechTag>
-                            </span>
+                            </li>
                           ))}
-                        </p>
+                        </ul>
                       </div>
                     ))}
                   </div>
