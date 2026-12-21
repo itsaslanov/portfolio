@@ -59,7 +59,13 @@ function FitName({ text, play, reduce }) {
         style={{ fontSize: "clamp(48px, 11vw, 120px)" }}
       >
         {words.map((word, w) => (
-          <span key={w} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <span
+            key={w}
+            aria-hidden="true"
+            // The negative tracking lets the last letter overhang its box, and
+            // the mask would clip it, so the final word gets a little room.
+            className={`inline-block overflow-hidden pb-[0.08em] align-bottom ${w === words.length - 1 ? "pr-[0.06em]" : ""}`}
+          >
             {word.split("").map((char) => {
               const i = letterIndex++;
               return (
