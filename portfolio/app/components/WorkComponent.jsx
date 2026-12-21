@@ -75,6 +75,17 @@ const WORK_FILTERS = [
   },
 ];
 
+const GROUP_BLURBS = {
+  development: {
+    en: "Apps, APIs and production-ready builds.",
+    ko: "앱, API, 실서비스 수준의 빌드.",
+  },
+  design: {
+    en: "UI, visual systems and Figma work.",
+    ko: "UI, 비주얼 시스템, Figma 작업.",
+  },
+};
+
 function matchesWorkFilter(card, filter) {
   const category = normalizeWorkCategory(card.workCategory);
 
@@ -124,12 +135,14 @@ function ArrowRightIcon() {
   );
 }
 
-function WorkRow({ card, index, locale, openDetails }) {
+function WorkRow({ card, index, locale, openDetails, showType = false }) {
   const category = normalizeWorkCategory(card.workCategory);
   const categoryLabel = getWorkCategoryLabel(category, locale);
   const techList = parseTechList(card.usedTech).slice(0, 3);
-  const meta = [categoryLabel, card.year].filter(Boolean).join(" · ");
-  // Live products also show their address: "Development · 2026 · myspeak.team".
+  // Grouped under a type heading in the full list, so the row shows only the
+  // year (plus the address for live products: "2026 · myspeak.team"). A
+  // single-filter view has no heading, so there the type stays in the line.
+  const meta = showType ? [categoryLabel, card.year].filter(Boolean).join(" · ") : card.year;
   const domain = getSiteDomain(card.projectPreview);
   // First line of some descriptions is a "Project: Company, Year" header;
   // the meta line already says that, so the card skips it.
@@ -306,6 +319,18 @@ export default function WorkComponent() {
     matchesWorkFilter(card, activeFilter)
   );
 
+  const groupByType = activeFilter === "all";
+  const workGroups = groupByType
+    ? ["development", "design"]
+        .map((value) => ({
+          value,
+          label: getWorkCategoryLabel(value, locale),
+          blurb: GROUP_BLURBS[value][locale === "ko" ? "ko" : "en"],
+          items: filteredWork.filter((card) => normalizeWorkCategory(card.workCategory) === value),
+        }))
+        .filter((group) => group.items.length > 0)
+    : [{ value: activeFilter, label: "", items: filteredWork }];
+
   // "Next project" inside the details sheet: the following project in the
   // list, wrapping round to the first.
   const selectedIndex = selectedWork
@@ -359,17 +384,44 @@ export default function WorkComponent() {
             {locale === "ko" ? "\uc774 \ubdf0\uc5d0 \ud45c\uc2dc\ud560 \uc791\uc5c5\uc774 \uc544\uc9c1 \uc5c6\uc2b5\ub2c8\ub2e4." : "No posts in this view yet."}
           </p>
         ) : (
-          <ul className="group/list">
-            {filteredWork.map((card, index) => (
-              <WorkRow
-                key={card._id}
-                card={card}
-                index={index}
-                locale={locale}
-                openDetails={openDetails}
-              />
-            ))}
-          </ul>
+          // "All" reads as two labelled bodies of work (development first, then
+          // design); a single filter is already one group, so it stays a plain
+          // list. Each group keeps the order saved in the admin.
+          workGroups.map((group) => (
+            <section key={group.value} aria-labelledby={groupByType ? `${panelId}-${group.value}` : undefined}>
+              {groupByType && (
+                <div className="border-b border-edge pb-6 pt-14 sm:pt-20">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <h3
+                      id={`${panelId}-${group.value}`}
+                      className="text-[30px] font-semibold leading-none tracking-[-0.025em] text-ink sm:text-[40px]"
+                    >
+                      {group.label}
+                    </h3>
+                    <span className="text-[13px] font-medium tabular-nums text-ink-4">
+                      {String(group.items.length).padStart(2, "0")}
+                      <span className="text-ink-5">{` / ${String(filterCounts.all).padStart(2, "0")}`}</span>
+                    </span>
+                  </div>
+                  <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.6] text-ink-4">
+                    {group.blurb}
+                  </p>
+                </div>
+              )}
+              <ul className="group/list">
+                {group.items.map((card, index) => (
+                  <WorkRow
+                    key={card._id}
+                    card={card}
+                    index={index}
+                    locale={locale}
+                    openDetails={openDetails}
+                    showType={!groupByType}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))
         )}
       </div>
 
