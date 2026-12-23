@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  Personal portfolio of Azizbek Aslanov: full-stack developer and product designer.<br />
+  Personal portfolio of Azizbek Aslanov: full-stack developer and UI/UX designer.<br />
   <a href="https://oaziz.cc"><strong>oaziz.cc</strong></a>
 </p>
 
