@@ -72,13 +72,14 @@ export default function Footer({
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-ink-3 outline-none transition-colors duration-150 hover:text-ink focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-line/20"
+                    className="group relative inline-flex min-h-11 items-center gap-1 text-[14px] text-ink-4 outline-none transition-colors duration-300 hover:text-ink focus-visible:text-ink"
                   >
                     {item.name}
                     <ArrowUpRightIcon
-                      size={12}
-                      className="text-ink-5 transition-colors duration-150 group-hover/link:text-ink-4"
+                      size={10}
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
+                    <span className="absolute bottom-2.5 left-0 h-px w-full origin-right scale-x-0 bg-line/60 transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)] group-hover:origin-left group-hover:scale-x-100" />
                   </a>
                 </li>
               ))}

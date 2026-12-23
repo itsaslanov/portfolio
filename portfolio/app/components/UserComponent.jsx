@@ -125,13 +125,16 @@ function ContactButton({ href, children, primary = false }) {
   return (
     <a
       href={href}
-      className={`inline-flex h-12 w-full select-none items-center justify-center rounded-full px-5 text-[14px] font-medium transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-line/50 sm:w-auto ${
+      className={`group inline-flex h-12 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14px] font-medium transition-[background-color,border-color,transform] duration-300 ease-out active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-line/50 sm:w-auto ${
         primary
-          ? "bg-cta text-cta-ink hover:bg-cta-hover active:bg-cta-active"
-          : "border border-line/25 text-ink hover:border-line/60 hover:bg-line/[0.04] active:bg-line/[0.08]"
+          ? "bg-cta text-cta-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.35)] hover:bg-cta-hover active:bg-cta-active"
+          : "border border-line/20 bg-line/[0.03] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-line/45 hover:bg-line/[0.07]"
       }`}
     >
       {children}
+      <svg aria-hidden="true" viewBox="0 0 12 12" className="size-2.5 text-ink-4 transition-[transform,color] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink">
+        <path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </a>
   );
 }

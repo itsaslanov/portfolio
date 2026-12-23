@@ -390,22 +390,20 @@ export default function WorkComponent() {
           workGroups.map((group) => (
             <section key={group.value} aria-labelledby={groupByType ? `${panelId}-${group.value}` : undefined}>
               {groupByType && (
-                <div className="border-b border-edge pb-6 pt-14 sm:pt-20">
-                  <div className="flex items-baseline justify-between gap-6">
-                    <h3
-                      id={`${panelId}-${group.value}`}
-                      className="text-[30px] font-semibold leading-none tracking-[-0.025em] text-ink sm:text-[40px]"
-                    >
-                      {group.label}
-                    </h3>
-                    <span className="text-[13px] font-medium tabular-nums text-ink-4">
-                      {String(group.items.length).padStart(2, "0")}
-                      <span className="text-ink-5">{` / ${String(filterCounts.all).padStart(2, "0")}`}</span>
+                <div className="flex items-baseline justify-between gap-6 border-b border-edge pb-4 pt-14 sm:pt-16">
+                  <h3
+                    id={`${panelId}-${group.value}`}
+                    className="text-[15px] font-semibold tracking-[-0.01em] text-ink"
+                  >
+                    {group.label}
+                    <span className="ml-3 hidden text-[13px] font-normal text-ink-5 sm:inline">
+                      {group.blurb}
                     </span>
-                  </div>
-                  <p className="mt-3 max-w-[46ch] text-[14.5px] leading-[1.6] text-ink-4">
-                    {group.blurb}
-                  </p>
+                  </h3>
+                  <span className="shrink-0 text-[13px] font-medium tabular-nums text-ink-4">
+                    {String(group.items.length).padStart(2, "0")}
+                    <span className="text-ink-5">{` / ${String(filterCounts.all).padStart(2, "0")}`}</span>
+                  </span>
                 </div>
               )}
               <ul className="group/list">
