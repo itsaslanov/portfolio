@@ -160,7 +160,7 @@ function withBioLinks(text) {
 export default function UserComponent() {
   const { locale } = useLanguage();
   const { data } = usePortfolioData();
-  const { user, work, social } = data;
+  const { user, social } = data;
   const isKo = locale === "ko";
   const reduce = useReducedMotion();
   const ready = useIntroReady();
@@ -179,14 +179,14 @@ export default function UserComponent() {
     isExpanded || !isShortened
       ? about
       : about.slice(0, about.lastIndexOf(" ", MOBILE_BIO_LENGTH)).replace(/[,.;:]$/, "");
-  const links = sortSocialLinks(social).slice(0, 3);
+  const links = sortSocialLinks(social);
   const nameLength = (user.fullName || "").length;
   const contactEmail = user.email || CONTACT_EMAIL;
   const resumeHref = user.resume_pdf || "";
 
   const facts = [
-    { k: isKo ? "경력" : "Experience", v: isKo ? "4년+" : "4+ years" },
-    { k: isKo ? "프로젝트" : "Projects", v: String(work.length).padStart(2, "0") },
+    { k: isKo ? "개발 시작" : "Building since", v: isKo ? "2021년" : "2021" },
+    { k: isKo ? "주요 기술" : "Works with", v: "Figma · React · Next.js" },
     { k: isKo ? "위치" : "Based in", v: isKo ? "부산, 한국" : "Busan, Korea" },
   ];
 

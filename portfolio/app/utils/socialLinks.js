@@ -1,7 +1,7 @@
 // One order for social links everywhere (profile card, footer).
 // Admin-managed links carry an explicit sortOrder. Links without one keep the
-// legacy order: GitHub, LinkedIn, Instagram, then the rest.
-const LINK_ORDER = ['github.com', 'linkedin.com', 'instagram.com'];
+// legacy order: GitHub, LinkedIn, Instagram, Behance, then the rest.
+const LINK_ORDER = ['github.com', 'linkedin.com', 'instagram.com', 'behance.net'];
 
 function linkRank(link) {
   const index = LINK_ORDER.findIndex((host) => String(link).includes(host));
