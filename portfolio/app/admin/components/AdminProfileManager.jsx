@@ -17,6 +17,7 @@ import {
   detectSocialPlatform,
   getSocialPlatformConfig,
   normalizeSocialUsername,
+  SOCIAL_PLATFORM_IDS,
 } from '@/app/utils/socialProfiles';
 import {
   reorderByKey,
@@ -179,6 +180,7 @@ export default function AdminProfileManager() {
   const [profileMessage, setProfileMessage] = useState('');
   const [socialsError, setSocialsError] = useState('');
   const [socialsMessage, setSocialsMessage] = useState('');
+  const [pickingPlatform, setPickingPlatform] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -351,14 +353,17 @@ export default function AdminProfileManager() {
     moveSocialRowByOffset(clientKey, event.key === 'ArrowUp' ? -1 : 1);
   };
 
-  const handleAddSocial = () => {
+  // platform is a SOCIAL_PLATFORMS id, or null for a custom link.
+  const handleAddSocial = (platform) => {
+    const config = getSocialPlatformConfig(platform);
+    setPickingPlatform(false);
     setSocialRows((rows) => [
       ...rows,
       {
         clientKey: nextRowKey(),
         id: '',
-        nameEn: '',
-        nameKo: '',
+        nameEn: config?.label || '',
+        nameKo: config?.labelKo || '',
         link: '',
         username: '',
         isPublished: true,
@@ -367,6 +372,10 @@ export default function AdminProfileManager() {
     setSocialsError('');
     setSocialsMessage('');
   };
+
+  const usedPlatforms = new Set(
+    socialRows.map((row) => detectSocialPlatform(row)).filter(Boolean)
+  );
 
   const handleRemoveSocial = (clientKey) => {
     setSocialRows((rows) => rows.filter((row) => row.clientKey !== clientKey));
@@ -560,11 +569,11 @@ export default function AdminProfileManager() {
         <div className={adminPanelHeader}>
           <h2 className="text-lg font-bold text-white">Social links</h2>
           <p className="mt-1 text-sm font-semibold leading-6 text-neutral-500">
-            Shown in the hero and footer. The first three published links appear
-            next to the hero buttons; unpublish a link to hide it without
-            deleting it. Drag the handle to change the order. For GitHub,
-            LinkedIn and Instagram, enter only the username — the full profile
-            link is built automatically.
+            Shown in the hero and footer. Every published link appears next to
+            the hero buttons; unpublish a link to hide it without deleting it.
+            Drag the handle to change the order. For GitHub, LinkedIn, Instagram
+            and Behance, enter only the username — the full profile link is
+            built automatically.
           </p>
         </div>
 
@@ -635,7 +644,7 @@ export default function AdminProfileManager() {
                         onChange={(event) =>
                           updateSocialField(row.clientKey, 'nameEn', event.target.value)
                         }
-                        placeholder="GitHub"
+                        placeholder="Dribbble"
                         required
                       />
                     </label>
@@ -647,7 +656,7 @@ export default function AdminProfileManager() {
                         onChange={(event) =>
                           updateSocialField(row.clientKey, 'nameKo', event.target.value)
                         }
-                        placeholder="깃허브"
+                        placeholder="드리블"
                       />
                     </label>
                   </div>
@@ -677,7 +686,7 @@ export default function AdminProfileManager() {
                           onChange={(event) =>
                             updateSocialField(row.clientKey, 'link', event.target.value)
                           }
-                          placeholder="https://github.com/username"
+                          placeholder="https://dribbble.com/username"
                           required
                         />
                       </label>
@@ -697,14 +706,52 @@ export default function AdminProfileManager() {
         )}
 
         <div className={adminPanelFooter}>
-          <button
-            type="button"
-            onClick={handleAddSocial}
-            className={`${adminButton.secondary} mr-auto gap-2`}
-          >
-            <PlusIcon />
-            <span>Add link</span>
-          </button>
+          {pickingPlatform ? (
+            <div
+              role="group"
+              aria-label="Choose a platform"
+              className="mr-auto flex flex-wrap items-center gap-2"
+            >
+              {SOCIAL_PLATFORM_IDS.map((id) => {
+                const added = usedPlatforms.has(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => handleAddSocial(id)}
+                    disabled={added}
+                    title={added ? 'Already added' : undefined}
+                    className={`${adminButton.secondary} disabled:cursor-not-allowed disabled:opacity-40`}
+                  >
+                    {getSocialPlatformConfig(id).label}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => handleAddSocial(null)}
+                className={adminButton.secondary}
+              >
+                Other
+              </button>
+              <button
+                type="button"
+                onClick={() => setPickingPlatform(false)}
+                className={adminButton.ghost}
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPickingPlatform(true)}
+              className={`${adminButton.secondary} mr-auto gap-2`}
+            >
+              <PlusIcon />
+              <span>Add link</span>
+            </button>
+          )}
           <button
             type="submit"
             disabled={savingSocials}

@@ -7,7 +7,7 @@ import {
 } from './socialProfiles';
 
 describe('social profiles', () => {
-  it('detects GitHub, LinkedIn and Instagram by name or link', () => {
+  it('detects GitHub, LinkedIn, Instagram and Behance by name or link', () => {
     expect(detectSocialPlatform({ nameEn: 'GitHub' })).toBe('github');
     expect(detectSocialPlatform({ nameKo: '깃허브' })).toBe('github');
     expect(detectSocialPlatform({ nameEn: 'LinkedIn' })).toBe('linkedin');
@@ -22,7 +22,15 @@ describe('social profiles', () => {
     expect(detectSocialPlatform({ link: 'https://www.instagram.com/kr.oaziz' })).toBe(
       'instagram'
     );
-    expect(detectSocialPlatform({ nameEn: 'Behance', link: 'https://www.behance.net/x' })).toBe(
+    expect(detectSocialPlatform({ nameEn: 'Behance' })).toBe('behance');
+    expect(detectSocialPlatform({ nameKo: '비핸스' })).toBe('behance');
+    expect(detectSocialPlatform({ link: 'https://www.behance.net/itsaslanov' })).toBe('behance');
+    expect(
+      normalizeSocialUsername('https://www.behance.net/itsaslanov/projects', 'behance')
+    ).toBe('itsaslanov');
+    expect(buildSocialUrl('behance', '@itsaslanov')).toBe('https://www.behance.net/itsaslanov');
+
+    expect(detectSocialPlatform({ nameEn: 'Dribbble', link: 'https://dribbble.com/x' })).toBe(
       null
     );
   });

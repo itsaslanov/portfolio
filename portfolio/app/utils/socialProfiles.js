@@ -3,6 +3,7 @@
 const SOCIAL_PLATFORMS = {
   github: {
     label: 'GitHub',
+    labelKo: '깃허브',
     names: ['github', '깃허브'],
     hosts: ['github.com'],
     prefix: 'https://github.com/',
@@ -10,6 +11,7 @@ const SOCIAL_PLATFORMS = {
   },
   linkedin: {
     label: 'LinkedIn',
+    labelKo: '링크드인',
     names: ['linkedin', '링크드인'],
     hosts: ['linkedin.com'],
     prefix: 'https://www.linkedin.com/in/',
@@ -17,12 +19,24 @@ const SOCIAL_PLATFORMS = {
   },
   instagram: {
     label: 'Instagram',
+    labelKo: '인스타그램',
     names: ['instagram', '인스타그램'],
     hosts: ['instagram.com'],
     prefix: 'https://www.instagram.com/',
     example: 'kr.oaziz',
   },
+  behance: {
+    label: 'Behance',
+    labelKo: '비핸스',
+    names: ['behance', '비핸스'],
+    hosts: ['behance.net'],
+    prefix: 'https://www.behance.net/',
+    example: 'itsaslanov',
+  },
 };
+
+/** Platform ids in the order the admin offers them. */
+export const SOCIAL_PLATFORM_IDS = Object.keys(SOCIAL_PLATFORMS);
 
 export function getSocialPlatformConfig(platform) {
   return SOCIAL_PLATFORMS[platform] || null;
@@ -54,7 +68,7 @@ function platformFromLink(link) {
   }
 }
 
-/** GitHub / LinkedIn / Instagram from the link name, falling back to the URL. */
+/** GitHub / LinkedIn / Instagram / Behance from the link name, falling back to the URL. */
 export function detectSocialPlatform({ nameEn = '', nameKo = '', link = '' } = {}) {
   return platformFromName(nameEn) || platformFromName(nameKo) || platformFromLink(link);
 }
@@ -74,7 +88,7 @@ export function normalizeSocialUsername(value, platform) {
 
   const isUrl =
     /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ||
-    /^(www\.)?(github\.com|linkedin\.com|instagram\.com)\//i.test(raw);
+    /^(www\.)?(github\.com|linkedin\.com|instagram\.com|behance\.net)\//i.test(raw);
 
   let handle = raw;
 
