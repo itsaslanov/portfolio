@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="portfolio/public/user.png" alt="Azizbek Aslanov" width="72" />
+  <img src="https://github.com/user-attachments/assets/2b4a7537-ed92-483f-976b-98a8d7faee75" alt="Portfolio of Azizbek Aslanov" width="100%" />
 </p>
-
-<h1 align="center">oaziz.cc</h1>
 
 <p align="center">
   <a href="https://github.com/itsaslanov/portfolio/actions/workflows/ci.yml"><img src="https://github.com/itsaslanov/portfolio/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
@@ -12,8 +10,7 @@
 </p>
 
 <p align="center">
-  Personal portfolio of Azizbek Aslanov: full-stack developer and UI/UX designer.<br />
-  <a href="https://oaziz.cc"><strong>oaziz.cc</strong></a>
+  <a href="https://oaziz.cc"><strong>Live site</strong></a>
 </p>
 
 ---
@@ -46,7 +43,7 @@ I designed it, built it and deployed it myself.
 | Data       | Supabase: Postgres, Auth, Storage, Row Level Security                  |
 | Admin      | Three.js (3D project covers), Microlink (website screenshots)          |
 | Testing    | Vitest                                                                 |
-| CI / CD    | GitHub Actions runs the tests; Netlify builds and deploys `main`       |
+| CI / CD    | GitHub Actions runs the tests; Vercel builds and deploys `main`        |
 | Design     | Figma                                                                  |
 
 ## Project structure
@@ -114,7 +111,7 @@ Unit tests (Vitest) cover the pure helpers: project slugs, date ranges in Englis
 ## CI / CD
 
 - **CI:** GitHub Actions (`.github/workflows/ci.yml`) installs dependencies and runs the test suite on every push to `main` and on every pull request.
-- **CD:** Netlify builds the site with `@netlify/plugin-nextjs` and deploys every push to `main`.
+- **CD:** Vercel builds the site and deploys every push to `main`.
 
 ## Get in touch
 
